@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sapphire Online Studies主催 第8回英単語力直前テスト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111417;--sf:#1b2026;--sf2:#252b33;--line:#323a44;--ink:#eef1f4;--mute:#9aa5b1;--ac:#6cc3ff;--ok:#4fd18b;--ng:#ff7b7b;--warn:#ffc561}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Times New Roman",Times,Tinos,"Noto Sans JP",serif;overflow-x:clip;min-height:100vh}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;background:var(--sf2)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.pri{background:var(--ac);color:#06202f;font-weight:700}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{padding-block:14px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header b{font-size:15px}
+header span{color:var(--mute);font-size:14px}
+</style>
+<header><div class="wrap"><b>Sapphire Online Studies主催</b></div></header>
+
+<style>
+#start h1{font-size:clamp(32px,7vw,46px);line-height:1.1;margin:24px 0 8px;color:#fff44f}
+#start .lead{color:var(--mute);margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.facts div{background:var(--sf);border-radius:14px;padding:14px}
+.facts b{display:block;font-size:26px;font-family:"Times New Roman",Times,Tinos,serif}
+.facts span{color:var(--mute);font-size:13px}
+form label{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+form input{width:100%;font-size:16px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+#today{margin:16px 0 20px;color:var(--mute);font-size:14px}
+#start .pri{width:100%;font-size:17px;min-height:54px}
+#err{color:var(--ng);font-size:14px;min-height:1.4em;margin:8px 0}
+#hist{margin-top:32px}
+#hist h2{font-size:16px;margin:0 0 8px}
+#hist li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+#hist ul{list-style:none;margin:0;padding:0}
+</style>
+<main class="wrap" id="start">
+  <h1>第8回英単語力直前テスト</h1>
+  <p class="lead">各回さまざまなテーマで各50問を7つの形式で確かめます。1問ずつマークして進み、最後に自動採点と講評が表示されます。</p>
+  <div class="facts">
+    <div><b>50</b><span>問（3択）</span></div>
+    <div><b>25</b><span>分（制限時間）</span></div>
+    <div><b>40</b><span>点以上で合格</span></div>
+  </div>
+  <form id="f">
+    <label for="sid">受講者番号</label>
+    <input id="sid" autocomplete="off" inputmode="text" placeholder="例：A1023">
+    <label for="sname">氏名</label>
+    <input id="sname" autocomplete="name" placeholder="例：山田 花子">
+    <div id="today"></div>
+    <div id="err"></div>
+    <button class="pri" type="submit">テストを開始する</button>
+  </form>
+  <section id="hist" hidden><h2>この端末での受験記録</h2><ul id="hl"></ul></section>
+</main>
+
+<style>
+#quiz .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#pos{font-family:"Times New Roman",Times,Tinos,serif;font-weight:700}
+#timer{font-family:"Times New Roman",Times,Tinos,serif;font-weight:700;background:var(--sf);padding:4px 12px;border-radius:999px}
+#timer.low{color:var(--warn)}
+.track{height:6px;background:var(--sf2);border-radius:6px;margin-top:10px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ac);width:0;transition:width .2s}
+#partname{color:var(--ac);font-weight:700;margin:22px 0 4px;font-size:15px}
+#ins{color:var(--mute);font-size:14px;margin:0 0 18px;white-space:pre-line}
+#qno{font-size:14px;color:var(--mute)}
+#stem{font-size:clamp(20px,4.6vw,26px);line-height:1.45;margin:4px 0 20px;font-weight:500}
+.hl{color:var(--warn);text-decoration:underline;text-underline-offset:4px}
+#opts{display:grid;gap:10px}
+#opts button{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:58px;background:var(--sf);border:2px solid transparent;font-size:18px;padding:12px 16px}
+#opts button span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sf2);font-size:15px;font-weight:700}
+#opts button:hover{border-color:var(--line)}
+#opts button.on{border-color:var(--ac);background:#173246}
+#opts button.on span{background:var(--ac);color:#06202f}
+.nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:24px}
+#submit2{width:100%;margin-top:12px}
+#grid{position:fixed;inset:0;background:rgba(6,8,10,.86);z-index:5;display:grid;place-items:center;padding:16px}
+#grid .box{background:var(--sf);border-radius:18px;padding:18px;width:min(560px,100%);max-height:90vh;overflow:auto}
+#cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:14px 0}
+#cells button{padding:0;min-height:44px;border-radius:10px;font-family:"Times New Roman",Times,Tinos,serif;font-size:14px;background:var(--sf2)}
+#cells button.done{background:#173246;color:var(--ac)}
+#cells button.cur{outline:2px solid var(--ac)}
+#grid p{color:var(--mute);font-size:14px;margin:0}
+#dlg{position:fixed;inset:0;background:rgba(6,8,10,.86);z-index:6;display:grid;place-items:center;padding:16px}
+#dlg .box{background:var(--sf);border-radius:18px;padding:22px;width:min(420px,100%)}
+#dlg .row{margin-top:18px;justify-content:flex-end}
+</style>
+<main class="wrap" id="quiz" hidden>
+  <div class="bar">
+    <div class="row"><span id="pos"></span><span id="timer"></span></div>
+    <div class="track"><i id="prog"></i></div>
+  </div>
+  <div id="partname"></div>
+  <p id="ins"></p>
+  <div id="qno"></div>
+  <div id="stem"></div>
+  <div id="opts"></div>
+  <div class="nav">
+    <button type="button" id="prev">← 前へ</button>
+    <button type="button" id="list">一覧</button>
+    <button type="button" id="next">次へ →</button>
+  </div>
+  <button type="button" class="pri" id="submit2" hidden>解答を提出する</button>
+</main>
+<div id="grid" hidden><div class="box">
+  <div class="row"><b>解答状況</b><button type="button" id="gclose">閉じる</button></div>
+  <div id="cells"></div>
+  <p id="gnote"></p>
+  <button type="button" class="pri" id="gsubmit" style="width:100%;margin-top:14px">解答を提出する</button>
+</div></div>
+<div id="dlg" hidden><div class="box">
+  <b id="dmsg"></b>
+  <div class="row"><button type="button" id="dno">戻る</button><button type="button" class="pri" id="dyes">提出する</button></div>
+</div></div>
+
+<style>
+#result h1{font-size:clamp(32px,7vw,46px);line-height:1.1;margin:20px 0 6px}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score b{font-family:"Times New Roman",Times,Tinos,serif;font-size:clamp(56px,14vw,84px);line-height:1}
+.score span{color:var(--mute);font-size:20px}
+.badge{display:inline-block;font-weight:700;padding:4px 14px;border-radius:999px;font-size:15px}
+.pass{background:#143a28;color:var(--ok)}.fail{background:#3d1d1d;color:var(--ng)}
+#when{color:var(--mute);font-size:14px;margin:10px 0 26px}
+#result h2{font-size:18px;margin:30px 0 12px}
+.pb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px;margin-bottom:10px}
+.pb .t{height:12px;background:var(--sf2);border-radius:6px;overflow:hidden}
+.pb .t i{display:block;height:100%;border-radius:6px}
+.pb em{font-style:normal;text-align:right;font-family:"Times New Roman",Times,Tinos,serif}
+.miss{background:var(--sf);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.miss .q{font-size:13px;color:var(--mute)}
+.miss .s{margin:2px 0 8px}
+.miss .a{font-size:15px}
+.miss .a .x{color:var(--ng)}.miss .a .o{color:var(--ok)}
+.miss .e{font-size:14px;color:var(--mute);margin-top:6px}
+#reflect{width:100%;min-height:110px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;resize:vertical}
+.acts{display:grid;gap:10px;margin-top:16px}
+#copymsg,#sendmsg{color:var(--ok);font-size:14px;min-height:1.4em}
+#sendmsg.err{color:var(--ng)}
+#send:disabled{opacity:.6;cursor:default}
+#copybox{width:100%;min-height:160px;background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+#adv{background:linear-gradient(135deg,#17304a,#1b2026);border:1px solid #28506f;border-radius:18px;padding:4px 20px 14px;margin-top:8px}
+#adv h2{margin-top:16px}
+#advtext p{margin:0 0 10px;font-size:16px}
+#adv .by{color:var(--ac);font-size:13px;text-align:right;margin:4px 0 0}
+</style>
+<main class="wrap" id="result" hidden>
+  <h1 id="rhead">おつかれさまでした</h1>
+  <div class="score"><b id="rscore"></b><span id="rof"></span><span class="badge" id="rbadge"></span></div>
+  <div id="when"></div>
+  <section id="adv"><h2>講評</h2><div id="advtext"></div><p class="by">Claude より</p></section>
+  <h2>Part別の正答率</h2>
+  <div id="parts"></div>
+  <h2 id="mh">間違えた問題</h2>
+  <div id="misses"></div>
+  <h2>振り返り</h2>
+  <label for="reflect" style="color:var(--mute);font-size:14px">今回の結果から気づいたこと、次に気をつけたいことを一言書きましょう。</label>
+  <textarea id="reflect" placeholder="例：take on と take up の区別があいまいだった。"></textarea>
+  <div class="acts">
+    <button type="button" class="pri" id="send">結果を指導者に送信する</button>
+    <div id="sendmsg"></div>
+    <button type="button" id="copy">結果をコピー（予備）</button>
+    <div id="copymsg"></div>
+    <textarea id="copybox" readonly hidden></textarea>
+    <button type="button" id="retry">間違えた問題だけ再挑戦</button>
+    <button type="button" id="again">最初からやり直す</button>
+  </div>
+  <p class="note">振り返りを書いてから「結果を指導者に送信する」を押してください。送信できないときは「結果をコピー（予備）」で文章をコピーし、先生に届けてください。</p>
+</main>
+
+<script>
+{
+const D = {"parts": [{"t": "文中の意味", "i": "太字の熟語の、この文中での意味として最も適切なものを1つ選びなさい。"}, {"t": "英語での言い換え", "i": "太字の熟語に最も意味が近いものを1つ選びなさい。"}, {"t": "空所補充", "i": "次の英文の（　　）に入る最も適切なものを1つ選びなさい。"}], "q": [{"p": 0, "s": "I couldn't **make out** what he was saying.", "o": ["理解する", "書き留める", "無視する"], "e": "make out「理解する・見分ける」（= understand）。"}, {"p": 0, "s": "He didn't **turn up** at the meeting yesterday.", "o": ["現れる", "遅れる", "発言する"], "e": "turn up「現れる」（= appear）。"}, {"p": 0, "s": "She has no one to **turn to** for help.", "o": ["頼る", "断る", "報告する"], "e": "turn to ～「～に頼る」（= depend on）。"}, {"p": 0, "s": "The lecture was too difficult to **take in**.", "o": ["理解する", "録音する", "欠席する"], "e": "take in「理解する」（= understand）。「だます」の意味もある。"}, {"p": 0, "s": "He **took on** too much work and became exhausted.", "o": ["引き受けた", "断った", "終えた"], "e": "take on「引き受ける」（= assume）。"}, {"p": 0, "s": "This old sofa **takes up** too much space.", "o": ["占める", "空ける", "作る"], "e": "take up「（場所・時間を）占める」（= occupy）。"}, {"p": 0, "s": "The children **took to** their new teacher at once.", "o": ["好きになった", "嫌った", "無視した"], "e": "take to ～「～を好きになる」（= come to like）。"}, {"p": 0, "s": "These flowers **give off** a sweet smell.", "o": ["放つ", "吸い込む", "消す"], "e": "give off「（においなどを）放つ」（= emit）。"}, {"p": 0, "s": "How did the accident **come about**?", "o": ["起こる", "片付く", "伝わる"], "e": "come about「起こる」（= happen）。"}, {"p": 0, "s": "This knife will **come in handy** on camping trips.", "o": ["役に立つ", "危険になる", "重くなる"], "e": "come in handy「役に立つ」（= become of use）。"}, {"p": 0, "s": "The bomb **went off** in the crowded station.", "o": ["爆発した", "発見された", "片付けられた"], "e": "go off「爆発する・（警報が）鳴る」（= burst）。"}, {"p": 0, "s": "He can't speak English, **let alone** French.", "o": ["まして～ない", "そのうえ", "たとえば"], "e": "let alone「まして～ない」（= still less）。否定文の後で使う。"}, {"p": 0, "s": "Japanese people **make much of** good manners.", "o": ["重んじる", "軽んじる", "教える"], "e": "make much of ～「～を重んじる」（= put a high value on）。"}, {"p": 0, "s": "It's hard to **make ends meet** on my small salary.", "o": ["やりくりする", "貯金する", "借金する"], "e": "make ends meet「収支を合わせる・やりくりする」（= manage）。"}, {"p": 0, "s": "It rained for days **on end**.", "o": ["続けて", "ときどき", "最後に"], "e": "on end「続けて」（= successively）。"}, {"p": 1, "s": "Nothing can **make up for** lost time.", "o": ["compensate for", "waste", "measure"], "e": "make up for ～「～を埋め合わせる」（= compensate for）。"}, {"p": 1, "s": "The rumor **turned out** to be true.", "o": ["proved", "was said", "was hoped"], "e": "turn out to be ～「～だとわかる」（= prove）。"}, {"p": 1, "s": "She **turned down** his offer.", "o": ["declined", "accepted", "improved"], "e": "turn down「断る」（= decline）。"}, {"p": 1, "s": "He **takes after** his father.", "o": ["resembles", "follows", "respects"], "e": "take after ～「～に似ている」（= resemble）。"}, {"p": 1, "s": "She **took over** her father's business.", "o": ["succeeded to", "sold", "closed"], "e": "take over「引き継ぐ」（= succeed to）。"}, {"p": 1, "s": "The firefighters quickly **put out** the fire.", "o": ["extinguished", "started", "reported"], "e": "put out「（火を）消す」（= extinguish）。"}, {"p": 1, "s": "We should **do away with** this old rule.", "o": ["abolish", "keep", "explain"], "e": "do away with ～「～を廃止する」（= abolish）。"}, {"p": 1, "s": "He finally **gave in to** their demands.", "o": ["yielded to", "refused", "answered"], "e": "give in to ～「～に屈する」（= yield to）。"}, {"p": 1, "s": "She **came up with** a good idea.", "o": ["hit upon", "rejected", "forgot"], "e": "come up with ～「～を思いつく」（= hit upon）。"}, {"p": 1, "s": "The new policy **brought about** big changes.", "o": ["caused", "prevented", "followed"], "e": "bring about「引き起こす」（= cause）。"}, {"p": 1, "s": "Don't **let go of** the rope.", "o": ["release", "pull", "cut"], "e": "let go of ～「～を放す」（= release）。"}, {"p": 1, "s": "He **made light of** my advice.", "o": ["ignored", "followed", "valued"], "e": "make light of ～「～を軽んじる」。make much of ～ の反対。"}, {"p": 1, "s": "This rule still **holds good**.", "o": ["is valid", "is changed", "is new"], "e": "hold good「有効である」（= be valid）。"}, {"p": 1, "s": "We can't **rule out** that possibility.", "o": ["exclude", "accept", "explain"], "e": "rule out「除外する」（= exclude）。"}, {"p": 1, "s": "The government **put an end to** the war.", "o": ["terminated", "started", "won"], "e": "put an end to ～「～を終わらせる」（= terminate）。"}, {"p": 2, "s": "Don't believe him since most of his stories are (　　).", "o": ["made up", "fed up", "put up"], "e": "make up「（話を）でっちあげる」。"}, {"p": 2, "s": "To (　　) it simply, the attempt was a failure.", "o": ["put", "talk", "tell"], "e": "to put it simply「簡単に言えば」。"}, {"p": 2, "s": "\"I'll give it back to you by Monday morning. Will that (　　)?\"", "o": ["do", "make", "go"], "e": "That will do.「それで十分だ・間に合う」。"}, {"p": 2, "s": "How life (　　) into being on Earth still remains a mystery.", "o": ["came", "went", "brought"], "e": "come into being「生まれる・出現する」。"}, {"p": 2, "s": "\"Can I use this pen?\" \"(　　) ahead.\"", "o": ["Go", "Come", "Take"], "e": "Go ahead.「どうぞ」。"}, {"p": 2, "s": "This book will bring (　　) to you the need to expand your vocabulary.", "o": ["home", "it", "about"], "e": "bring home to A B「A に B を痛感させる」。"}, {"p": 2, "s": "I cannot possibly get (　　) on my low salary.", "o": ["by", "off", "across"], "e": "get by「なんとかやっていく」。"}, {"p": 2, "s": "With my poor vocabulary, it's hard to get this point (　　) in English.", "o": ["across", "off", "by"], "e": "get A across「A を伝える・理解させる」。"}, {"p": 2, "s": "The party starts at seven o'clock on April 1st. Can you make (　　)?", "o": ["it", "that", "this"], "e": "make it「都合がつく・間に合う」。"}, {"p": 2, "s": "That's (　　) for this section.", "o": ["it", "this", "that"], "e": "That's it.「これでおしまい」。"}, {"p": 2, "s": "You have to make (　　) of your abilities.", "o": ["the most", "fun", "better"], "e": "make the most of ～「～を最大限に活用する」。"}, {"p": 2, "s": "My wife often makes (　　) in public places.", "o": ["a scene", "sure", "fun"], "e": "make a scene「（人前で）騒ぎを起こす」。"}, {"p": 2, "s": "He was going to give away a secret, but then thought (　　) of it.", "o": ["better", "high", "highly"], "e": "think better of ～「考え直してやめる」。"}, {"p": 2, "s": "On (　　) thought, I'll have the crab sandwich.", "o": ["second", "first", "third"], "e": "on second thought「考え直して」。"}, {"p": 2, "s": "I saw (　　) the magician's trick.", "o": ["through", "off", "in"], "e": "see through ～「～を見抜く」。"}, {"p": 2, "s": "I went to Bali (　　) way of Hong Kong.", "o": ["by", "in", "on"], "e": "by way of ～「～経由で」（= via）。"}, {"p": 2, "s": "My grandmother (　　) birth to seven children in her life.", "o": ["gave", "made", "took"], "e": "give birth to ～「～を産む」。"}, {"p": 2, "s": "If your grades drop, you will hate studying, which (　　) leads to even lower grades.", "o": ["in turn", "in return", "so far"], "e": "in turn「今度は・順番に」。in return は「お返しに」。"}, {"p": 2, "s": "That's absolutely out of the (　　)!", "o": ["question", "problem", "thought"], "e": "out of the question「論外で・不可能で」。"}, {"p": 2, "s": "He went back and (　　) between Japan and France.", "o": ["forth", "front", "force"], "e": "back and forth「行ったり来たり」。"}]};
+const SEC = 30;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b class="hl">$1</b>');
+const plain = s => String(s).replace(/\*\*/g, '');
+const word = q => { const m = /\*\*(.+?)\*\*/.exec(q.s); if (m) return m[1]; const h = /^([A-Za-z][A-Za-z \-']*)/.exec(q.s); if (h && !/[.?!(]/.test(q.s) && h[1].trim().split(' ').length <= 3) return h[1].trim(); return plain(q.o[0]); };
+const M = ['①','②','③'];
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxFjMG_IdsI2TmTVfmUPBChvmmSW669pznMKaLFReUBUoc7hQEblfbXbqA82L4ySh-g/exec';
+const ROUND = '第8回';
+const HK = 'sos-r08-history';
+const pad = n => String(n).padStart(2, '0');
+const dstr = t => { const d = new Date(t); return `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())}`; };
+const tstr = t => { const d = new Date(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+let S, tick;
+
+function blank(){ return {view:'start', set:null, ord:null, ans:{}, cur:0, t0:0, t1:0, retry:false, done:false}; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function limit(){ return S.set.length * SEC; }
+function hist(){ try { return JSON.parse(localStorage.getItem(HK)) || []; } catch(e){ return []; } }
+function saveHist(h){ try { localStorage.setItem(HK, JSON.stringify(h.slice(-30))); } catch(e){} }
+function snap(){ window.claude?.hot?.snapshot?.(() => S); }
+
+function show(v){
+  S.view = v;
+  for (const id of ['start','quiz','result']) $(id).hidden = id !== v;
+  clearInterval(tick);
+  if (v === 'quiz') { tick = setInterval(time, 1000); time(); drawQ(); }
+  if (v === 'start') drawStart();
+  if (v === 'result') drawResult();
+  window.scrollTo(0, 0);
+  snap();
+}
+
+function drawStart(){
+  $('today').textContent = '実施日：' + dstr(Date.now()) + '（開始時刻は自動で記録されます）';
+  try { $('sid').value ||= localStorage.getItem('wt-sid') || ''; $('sname').value ||= localStorage.getItem('wt-name') || ''; } catch(e){}
+  const h = hist();
+  $('hist').hidden = !h.length;
+  $('hl').innerHTML = h.slice().reverse().map(r => `<li><span>${esc(r.date)} ${esc(r.start)}${r.retry ? '（再挑戦）' : ''}</span><b>${r.score} / ${r.total}</b></li>`).join('');
+}
+
+function begin(set, retry){
+  S.set = set; S.retry = retry; S.ans = {}; S.cur = 0; S.done = false; S.sent = '';
+  S.ord = set.map(i => shuffle(D.q[i].o.map((_, j) => j)));
+  S.t0 = Date.now(); S.t1 = 0;
+  show('quiz');
+}
+
+function time(){
+  const left = Math.max(0, limit() - Math.floor((Date.now() - S.t0) / 1000));
+  $('timer').textContent = `残り ${Math.floor(left/60)}:${pad(left%60)}`;
+  $('timer').classList.toggle('low', left < 300);
+  if (left === 0) finish();
+}
+
+function drawQ(){
+  const k = S.cur, qi = S.set[k], q = D.q[qi], p = D.parts[q.p];
+  const n = Object.keys(S.ans).length;
+  $('pos').textContent = `${k+1} / ${S.set.length}`;
+  $('prog').style.width = (n / S.set.length * 100) + '%';
+  $('partname').textContent = `Part ${q.p+1}　${p.t}`;
+  $('ins').textContent = p.i;
+  $('qno').textContent = `問${qi+1}`;
+  $('stem').innerHTML = fmt(q.s);
+  $('stem').hidden = false;
+  $('opts').innerHTML = S.ord[k].map((o, i) => `<button type="button" data-i="${i}" class="${S.ans[k] === i ? 'on' : ''}"><span>${M[i]}</span>${fmt(q.o[o])}</button>`).join('');
+  $('prev').disabled = k === 0;
+  $('next').textContent = k === S.set.length - 1 ? '確認 →' : '次へ →';
+  $('submit2').hidden = n < S.set.length;
+}
+
+function pick(i){
+  S.ans[S.cur] = i; drawQ(); snap();
+  clearTimeout(pick.t);
+  if (S.cur < S.set.length - 1) pick.t = setTimeout(() => { S.cur++; drawQ(); snap(); }, 280);
+}
+
+function drawGrid(){
+  $('cells').innerHTML = S.set.map((qi, k) => `<button type="button" data-k="${k}" class="${k in S.ans ? 'done' : ''} ${k === S.cur ? 'cur' : ''}">${qi+1}</button>`).join('');
+  const left = S.set.length - Object.keys(S.ans).length;
+  $('gnote').textContent = left ? `未解答が ${left} 問あります。番号を押すとその問題に移動します。` : 'すべて解答しました。提出できます。';
+  $('grid').hidden = false;
+}
+
+function askSubmit(){
+  const left = S.set.length - Object.keys(S.ans).length;
+  if (!left) return finish();
+  $('dmsg').textContent = `未解答が ${left} 問あります。このまま提出しますか？（未解答は不正解になります）`;
+  $('dlg').hidden = false;
+}
+
+function finish(){
+  if (S.done) return;
+  S.done = true; S.t1 = Date.now();
+  $('grid').hidden = true; $('dlg').hidden = true;
+  const r = score();
+  const h = hist();
+  h.push({date: dstr(S.t0), start: tstr(S.t0), end: tstr(S.t1), score: r.ok, total: S.set.length, retry: S.retry});
+  saveHist(h);
+  show('result');
+}
+
+function score(){
+  const per = D.parts.map(() => [0, 0]); const miss = []; let ok = 0;
+  S.set.forEach((qi, k) => {
+    const q = D.q[qi]; per[q.p][1]++;
+    const good = k in S.ans && S.ord[k][S.ans[k]] === 0;
+    if (good) { ok++; per[q.p][0]++; } else miss.push({qi, k});
+  });
+  return {ok, per, miss};
+}
+
+
+const TIPS = [
+  '熟語は「動詞＋小さな語」の組み合わせで意味が決まります。take in / take on / take up のように、前置詞・副詞のイメージ（in＝中へ、on＝くっつく、up＝上へ・すっかり）で覚えましょう。',
+  '英語での言い換えは、熟語と1語の動詞をペアで覚えるのが近道です（put out＝extinguish、turn down＝decline、bring about＝cause）。',
+  '空所補充では、決まり文句（make it、That will do.、on second thought、out of the question）がカギです。例文ごと音読して丸ごと覚えましょう。'
+];
+function advise(r){
+  const tot = S.set.length, pc = Math.round(r.ok / tot * 100), out = [];
+  const rate = D.parts.map((p, i) => r.per[i][1] ? {i, t: p.t, v: r.per[i][0] / r.per[i][1], n: r.per[i][1]} : null).filter(Boolean);
+  const weak = rate.filter(x => x.v < 0.8).sort((a, b) => a.v - b.v);
+  const best = rate.filter(x => x.v === 1 && x.n >= 3);
+  const name = S.name ? S.name + 'さん、' : '';
+  if (pc === 100) out.push(name + '全問正解です。すばらしい！ このテーマの語彙はしっかり身についています。');
+  else if (pc >= 90) out.push(name + `${pc}%の正答率、見事です。合格ラインを大きく超えています。`);
+  else if (pc >= 80) out.push(name + `合格おめでとうございます（正答率${pc}%）。あと数問で満点に手が届きます。`);
+  else if (pc >= 60) out.push(name + `正答率は${pc}%。合格まであと少しです。間違えた語を見直せば、次は十分届きます。`);
+  else out.push(name + `正答率は${pc}%でした。今回は語彙を「知る」段階です。間違えた語を1つずつ確実にしていきましょう。`);
+  if (best.length) out.push(`「${best.map(x => x.t).join('」「')}」は満点でした。ここはあなたの強みです。`);
+  if (weak.length) { const w = weak[0]; out.push(`伸びしろが大きいのは「${w.t}」（${Math.round(w.v * 100)}%）です。${TIPS[w.i]}`); }
+  if (S.retry) out.push('再挑戦で間違いをつぶす姿勢がいちばんの近道です。この調子で続けましょう。');
+  else if (r.miss.length) out.push(`下の「間違えた問題」${r.miss.length}問を確認したら、「間違えた問題だけ再挑戦」で仕上げましょう。`);
+  const h = hist().filter(x => !x.retry && x.total === tot);
+  if (!S.retry && h.length >= 2) { const prev = h[h.length - 2].score; if (r.ok > prev) out.push(`前回（${prev}点）から${r.ok - prev}点アップしました。努力が結果に表れています。`); }
+  return out;
+}
+
+function drawResult(){
+  const r = score(), tot = S.set.length, pass = r.ok >= Math.ceil(tot * 0.8);
+  const mins = Math.max(1, Math.round((S.t1 - S.t0) / 60000));
+  $('rhead').textContent = S.retry ? '再挑戦の結果' : 'おつかれさまでした';
+  $('rscore').textContent = r.ok;
+  $('rof').textContent = `/ ${tot}点（${Math.round(r.ok/tot*100)}%）`;
+  $('rbadge').textContent = pass ? '合格' : `合格まであと${Math.ceil(tot*0.8) - r.ok}点`;
+  $('rbadge').className = 'badge ' + (pass ? 'pass' : 'fail');
+  $('advtext').innerHTML = advise(r).map(s => '<p>' + esc(s) + '</p>').join('');
+  $('when').textContent = `実施日 ${dstr(S.t0)}　${tstr(S.t0)}〜${tstr(S.t1)}（所要 ${mins}分）`;
+  $('parts').innerHTML = D.parts.map((p, i) => {
+    const [a, b] = r.per[i]; if (!b) return '';
+    const pc = Math.round(a / b * 100);
+    return `<div class="pb"><span>${esc(p.t)}</span><div class="t"><i style="width:${pc}%;background:${pc >= 80 ? 'var(--ok)' : pc >= 60 ? 'var(--warn)' : 'var(--ng)'}"></i></div><em>${a}/${b}</em></div>`;
+  }).join('');
+  $('mh').textContent = r.miss.length ? `間違えた問題（${r.miss.length}問）` : '間違えた問題はありません';
+  $('misses').innerHTML = r.miss.map(({qi, k}) => {
+    const q = D.q[qi], you = k in S.ans ? q.o[S.ord[k][S.ans[k]]] : null;
+    return `<div class="miss"><div class="q">問${qi+1}・${esc(D.parts[q.p].t)}</div><div class="s">${fmt(q.s)}</div><div class="a">あなた：<span class="x">${you === null ? '未解答' : fmt(you)}</span>　正解：<span class="o">${fmt(q.o[0])}</span></div><div class="e">${esc(q.e)}</div></div>`;
+  }).join('');
+  $('retry').hidden = !r.miss.length;
+  $('copybox').hidden = true; $('copymsg').textContent = '';
+  $('reflect').value = S.reflect || '';
+  drawSend();
+}
+function drawSend(){
+  $('send').disabled = !!S.sent;
+  $('send').textContent = S.sent ? '送信済み' : '結果を指導者に送信する';
+  $('sendmsg').className = '';
+  $('sendmsg').textContent = S.sent ? `${S.sent} に先生へ送信しました。` : '';
+}
+
+function summary(){
+  const r = score(), tot = S.set.length;
+  const mins = Math.max(1, Math.round((S.t1 - S.t0) / 60000));
+  return [
+    '【Sapphire Online Studies主催 第8回英単語力直前テスト 結果】' + (S.retry ? '（再挑戦）' : ''),
+    '受講者番号：' + (S.sid || ''),
+    '氏名：' + (S.name || ''),
+    `実施日時：${dstr(S.t0)} ${tstr(S.t0)}〜${tstr(S.t1)}（${mins}分）`,
+    `得点：${r.ok} / ${tot}（${Math.round(r.ok/tot*100)}%）${r.ok >= Math.ceil(tot*0.8) ? '合格' : '不合格'}`,
+    'Part別：' + D.parts.map((p, i) => r.per[i][1] ? `${p.t} ${r.per[i][0]}/${r.per[i][1]}` : '').filter(Boolean).join('、'),
+    '誤答語：' + (r.miss.map(m => word(D.q[m.qi])).join(', ') || 'なし'),
+    '講評：' + advise(r).join(' '),
+    '振り返り：' + $('reflect').value.trim()
+  ].join('\n');
+}
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = $('sid').value.trim(), nm = $('sname').value.trim();
+  if (!id || !nm) { $('err').textContent = '受講者番号と氏名を入力してください。'; return; }
+  $('err').textContent = '';
+  S.sid = id; S.name = nm;
+  try { localStorage.setItem('wt-sid', id); localStorage.setItem('wt-name', nm); } catch(e){}
+  begin(D.q.map((_, i) => i), false);
+});
+$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); });
+$('prev').addEventListener('click', () => { if (S.cur > 0) { S.cur--; drawQ(); snap(); } });
+$('next').addEventListener('click', () => { if (S.cur < S.set.length - 1) { S.cur++; drawQ(); snap(); } else drawGrid(); });
+$('list').addEventListener('click', drawGrid);
+$('gclose').addEventListener('click', () => $('grid').hidden = true);
+$('cells').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.cur = +b.dataset.k; $('grid').hidden = true; drawQ(); snap(); } });
+$('gsubmit').addEventListener('click', askSubmit);
+$('submit2').addEventListener('click', askSubmit);
+$('dno').addEventListener('click', () => $('dlg').hidden = true);
+$('dyes').addEventListener('click', finish);
+$('copy').addEventListener('click', async () => {
+  const t = summary();
+  try { await navigator.clipboard.writeText(t); $('copymsg').textContent = 'コピーしました。指定の提出先に貼り付けてください。'; }
+  catch(e) { $('copybox').value = t; $('copybox').hidden = false; $('copybox').select(); $('copymsg').textContent = 'コピーできなかったため、下の枠の文字を選択してコピーしてください。'; }
+});
+$('reflect').addEventListener('input', e => { S.reflect = e.target.value; snap(); });
+$('send').addEventListener('click', async () => {
+  if (S.sent) return;
+  const r = score(), tot = S.set.length;
+  const data = {
+    round: ROUND, sid: S.sid || '', name: S.name || '',
+    date: dstr(S.t0), start: tstr(S.t0), end: tstr(S.t1),
+    minutes: Math.max(1, Math.round((S.t1 - S.t0) / 60000)),
+    score: r.ok, total: tot, percent: Math.round(r.ok / tot * 100),
+    pass: r.ok >= Math.ceil(tot * 0.8) ? '合格' : '不合格', retry: !!S.retry,
+    parts: D.parts.map((p, i) => r.per[i][1] ? `${p.t} ${r.per[i][0]}/${r.per[i][1]}` : '').filter(Boolean).join('、'),
+    misses: r.miss.map(m => word(D.q[m.qi])).join(', '),
+    reflect: $('reflect').value.trim()
+  };
+  $('send').disabled = true; $('send').textContent = '送信中…';
+  try {
+    await fetch(SHEET_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(data)});
+    const d = new Date(); S.sent = `${tstr(d)}`; snap(); drawSend();
+  } catch (e) {
+    $('send').disabled = false; $('send').textContent = 'もう一度送信する';
+    $('sendmsg').className = 'err';
+    $('sendmsg').textContent = '送信できませんでした。通信状態を確かめてもう一度押すか、「結果をコピー（予備）」で先生に届けてください。';
+  }
+});
+$('retry').addEventListener('click', () => begin(score().miss.map(m => m.qi), true));
+$('again').addEventListener('click', () => { S = blank(); show('start'); });
+document.addEventListener('keydown', e => {
+  if (S.view !== 'quiz' || !$('grid').hidden || !$('dlg').hidden) return;
+  if (e.key >= '1' && e.key <= '4') pick(+e.key - 1);
+  if (e.key === 'ArrowRight') $('next').click();
+  if (e.key === 'ArrowLeft') $('prev').click();
+});
+
+function start(d){
+  S = d && d.view ? d : blank();
+  if (S.view === 'result' && !S.t1) S.view = 'start';
+  show(S.view);
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
