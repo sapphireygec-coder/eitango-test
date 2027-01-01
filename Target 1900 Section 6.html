@@ -1,0 +1,708 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Target 1900 Section 6</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Self-study English vocabulary flashcards for words 501 to 600 of a Japanese high school word book. Each round draws 50 random words and quizzes them in five formats: four-choice blanks, typed blanks with a first letter, Japanese to English, English definitions with a word bank, and word forms. Optional per-question timer, a score with accuracy, and an encouraging comment at the end. Dark sapphire blue design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one centered flashcard stage on a deep navy field; a sapphire facet glow sits behind the card. */
+:root {
+  --bg: #060c1e;
+  --bg-2: #0a1535;
+  --card: #0d1a3d;
+  --card-2: #12224d;
+  --line: #213a7a;
+  --fg: #e9eefc;
+  --muted: #93a6d6;
+  --sapphire: #0f52ba;
+  --sapphire-hi: #4d86ff;
+  --sapphire-soft: rgba(77, 134, 255, 0.16);
+  --ok: #3ddc97;
+  --ng: #ff6b7e;
+  --font-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-en: "Source Serif 4", "Times New Roman", Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: auto; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 520px at 78% -8%, rgba(15, 82, 186, 0.38), transparent 60%),
+    radial-gradient(700px 480px at 6% 108%, rgba(77, 134, 255, 0.14), transparent 60%),
+    var(--bg);
+  color: var(--fg);
+  font-family: var(--font-jp);
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-block: 20px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.en { font-family: var(--font-en); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sapphire-hi); outline-offset: 2px; }
+
+.brand { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.brand b { font-family: var(--font-en); font-weight: 600; letter-spacing: 0.18em; font-size: 13px; color: var(--sapphire-hi); text-transform: uppercase; }
+.brand span { font-size: 12px; color: var(--muted); }
+
+.panel {
+  position: relative;
+  background: linear-gradient(155deg, var(--card-2) 0%, var(--card) 46%, #0a1633 100%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 28px 24px;
+  box-shadow: 0 24px 60px -28px rgba(15, 82, 186, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+.panel::before {
+  content: ""; position: absolute; inset: 0 auto auto 0; width: 62%; height: 1px;
+  background: linear-gradient(90deg, var(--sapphire-hi), transparent);
+}
+
+h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.25; margin: 0 0 6px; font-weight: 700; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--sapphire-hi); }
+.lead { color: var(--muted); margin: 0 0 22px; text-wrap: pretty; }
+
+.formats { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
+.formats li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline; font-size: 15px; }
+.formats .no { font-family: var(--font-en); color: var(--sapphire-hi); font-weight: 600; }
+.formats small { color: var(--muted); }
+
+.field-label { font-size: 13px; color: var(--muted); margin: 0 0 8px; letter-spacing: 0.04em; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.seg span {
+  display: block; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02); font-size: 14px; transition: background .15s, border-color .15s;
+}
+.seg input:checked + span { background: var(--sapphire); border-color: var(--sapphire-hi); color: #fff; }
+.seg input:focus-visible + span { outline: 2px solid var(--sapphire-hi); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 26px; border-radius: 12px; border: 1px solid var(--sapphire-hi);
+  background: linear-gradient(180deg, #2a68d6, var(--sapphire)); color: #fff; font-weight: 700; font-size: 16px;
+  box-shadow: 0 10px 26px -12px rgba(77, 134, 255, 0.9);
+  transition: transform .12s, filter .15s;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: transparent; border-color: var(--line); box-shadow: none; color: var(--fg); font-weight: 500; }
+.btn.small { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.records { margin-top: 22px; padding-top: 16px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.records b { color: var(--fg); font-family: var(--font-en); font-weight: 600; }
+
+/* quiz */
+.hud { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: center; margin-bottom: 12px; }
+.hud .sec { font-size: 13px; color: var(--sapphire-hi); letter-spacing: 0.03em; }
+.hud .count { font-family: var(--font-en); font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+.bar { grid-column: 1 / -1; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--sapphire), var(--sapphire-hi)); border-radius: 99px; transition: width .3s; }
+.timer { height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; margin-bottom: 14px; }
+.timer > i { display: block; height: 100%; width: 100%; background: var(--sapphire-hi); }
+.timer.low > i { background: var(--ng); }
+.streak { font-size: 13px; color: var(--muted); min-height: 20px; margin: 0 0 10px; }
+.streak b { color: var(--ok); }
+
+.card.flip { animation: flip .38s ease both; }
+@keyframes flip { from { transform: rotateX(70deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.tag { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 99px; background: var(--sapphire-soft); color: var(--sapphire-hi); border: 1px solid rgba(77, 134, 255, 0.35); margin: 0 6px 12px 0; }
+.q-sentence { font-family: var(--font-en); font-size: clamp(21px, 4.6vw, 27px); line-height: 1.5; margin: 6px 0 22px; text-wrap: pretty; }
+.q-big { font-size: clamp(24px, 5.4vw, 32px); font-weight: 700; line-height: 1.4; margin: 6px 0 12px; text-wrap: balance; }
+.q-def { font-family: var(--font-en); font-size: clamp(19px, 4.2vw, 23px); line-height: 1.55; margin: 6px 0 20px; }
+.q-word { font-family: var(--font-en); font-size: clamp(32px, 8vw, 46px); font-weight: 600; margin: 4px 0 6px; }
+.note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.blank { display: inline-block; min-width: 4.2em; border-bottom: 2px solid var(--sapphire-hi); margin: 0 2px; text-align: left; line-height: 1.1; }
+.blank i { font-style: normal; color: var(--sapphire-hi); font-weight: 600; }
+
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt {
+  display: flex; align-items: center; gap: 10px; text-align: left; padding: 14px 16px; min-width: 0;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); border-radius: 12px;
+  font-family: var(--font-en); font-size: 20px; transition: border-color .15s, background .15s;
+}
+.opt:hover { border-color: var(--sapphire-hi); background: var(--sapphire-soft); }
+.opt kbd { font-family: var(--font-jp); font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; }
+
+.bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-en); font-size: 18px; transition: border-color .15s, background .15s;
+}
+.chip:hover:not(:disabled) { border-color: var(--sapphire-hi); background: var(--sapphire-soft); }
+.chip:disabled { opacity: 0.28; text-decoration: line-through; cursor: default; }
+
+.answer-form { display: flex; flex-wrap: wrap; gap: 10px; }
+.answer-form input[type=text] {
+  flex: 1 1 220px; min-width: 0; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--line);
+  background: #081230; font-family: var(--font-en); font-size: 21px;
+}
+.answer-form input[type=text]::placeholder { color: #51659b; }
+.skip { margin-top: 14px; background: none; border: none; color: var(--muted); font-size: 14px; text-decoration: underline; padding: 4px 0; }
+
+.verdict { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; margin: 0 0 14px; }
+.verdict.ok { color: var(--ok); }
+.verdict.ng { color: var(--ng); }
+.verdict svg { width: 28px; height: 28px; flex: none; }
+.given { color: var(--muted); font-size: 14px; margin: -6px 0 14px; }
+.given s { color: var(--ng); text-decoration-thickness: 1px; }
+.reveal-word { font-family: var(--font-en); font-size: clamp(30px, 7vw, 40px); font-weight: 600; line-height: 1.2; margin: 0; }
+.reveal-ja { font-size: 18px; margin: 2px 0 12px; color: #cdd8f6; }
+.reveal-def { font-family: var(--font-en); font-style: italic; color: var(--muted); margin: 0 0 12px; }
+.reveal-ex { font-family: var(--font-en); font-size: 19px; line-height: 1.55; margin: 0 0 20px; padding: 12px 16px; border-left: 3px solid var(--sapphire-hi); background: rgba(77, 134, 255, 0.07); border-radius: 0 10px 10px 0; }
+mark { background: none; color: var(--sapphire-hi); font-weight: 600; border-bottom: 1px solid var(--sapphire-hi); }
+
+/* result */
+.score-wrap { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; margin-bottom: 20px; }
+.ring { width: 150px; height: 150px; position: relative; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .pct { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--font-en); }
+.ring .pct b { font-size: 38px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ring .pct small { color: var(--muted); font-family: var(--font-jp); font-size: 12px; }
+.score-text .big { font-family: var(--font-en); font-size: 34px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.score-text .big small { font-size: 18px; color: var(--muted); }
+.score-text p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.comment { background: var(--sapphire-soft); border: 1px solid rgba(77, 134, 255, 0.35); border-radius: 14px; padding: 16px 18px; margin: 0 0 22px; text-wrap: pretty; }
+.comment b { display: block; font-size: 17px; margin-bottom: 4px; }
+.types { display: grid; gap: 10px; margin: 0 0 24px; }
+.trow { display: grid; grid-template-columns: 112px 1fr 48px; gap: 12px; align-items: center; font-size: 13px; }
+.trow .tb { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.trow .tb i { display: block; height: 100%; background: linear-gradient(90deg, var(--sapphire), var(--sapphire-hi)); border-radius: 99px; }
+.trow span:last-child { font-family: var(--font-en); font-variant-numeric: tabular-nums; text-align: right; color: var(--muted); }
+h2 { font-size: 16px; margin: 0 0 10px; }
+.missed { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.missed li { display: grid; grid-template-columns: minmax(0, 150px) 1fr; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255, 255, 255, 0.02); font-size: 14px; }
+.missed .w { font-family: var(--font-en); font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.missed .j { color: var(--muted); min-width: 0; }
+
+.back { background: none; border: none; color: var(--muted); font-size: 14px; padding: 2px 0; margin: 0 0 10px; text-decoration: underline; }
+.back:hover { color: var(--fg); }
+.opt.picked, .chip.picked { border-color: var(--sapphire-hi); background: var(--sapphire-soft); }
+.review { margin: 0 0 22px; border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px; background: rgba(255, 255, 255, 0.02); }
+.review summary { cursor: pointer; padding: 10px 0; font-weight: 500; }
+.rv { display: grid; grid-template-columns: 28px 1fr; gap: 8px; padding: 10px 0; border-top: 1px dashed var(--line); font-size: 14px; }
+.rv .mk { font-weight: 700; font-size: 18px; line-height: 1.3; }
+.rv.ok .mk { color: var(--ok); }
+.rv.ng .mk { color: var(--ng); }
+.rv .qn { color: var(--muted); font-family: var(--font-en); font-variant-numeric: tabular-nums; }
+.rv b { font-size: 17px; font-weight: 600; }
+.rv .j { color: var(--muted); }
+.rv .your { color: var(--muted); font-size: 13px; }
+.rv .your s { color: var(--ng); }
+.rv .ex { margin-top: 2px; font-size: 15px; color: #cdd8f6; }
+@media (max-width: 480px) {
+  .panel { padding: 22px 16px; }
+  .score-wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .trow { grid-template-columns: 96px 1fr 44px; gap: 8px; }
+  .opt { font-size: 18px; padding: 12px; }
+  .missed li { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card.flip { animation: none; }
+  .bar > i, .timer > i { transition: none; }
+}
+</style>
+
+<div class="app">
+  <div class="brand"><b>Target 1900</b><span>Section 6 · #0501–#0600</span></div>
+  <main id="stage" class="panel" aria-live="polite"></main>
+</div>
+
+<script>
+/* ---------- DATA: Section 6 words. Add or fix entries here. ----------
+   W(word, pos, 日本語, English definition, sentence with ___ (base form), [形の問題の指示, 答え, [別解]], [別解], {no1:true}) */
+var W = function (w, p, ja, def, s, d, alt, flags) {
+  var o = { w: w, p: p, ja: ja, def: def, s: s, alt: alt || [] };
+  if (d) { o.d = d; }
+  if (flags) { for (var k in flags) { o[k] = flags[k]; } }
+  return o;
+};
+var WORDS = [
+  W("interpret","v","解釈する，通訳する","to explain or understand the meaning of something in a particular way","Different people may ___ the same poem in different ways.",["名詞形","interpretation"]),
+  W("translate","v","翻訳する","to change words from one language into another","Can you ___ this letter into Japanese?",["名詞形","translation"]),
+  W("concentrate","v","集中する","to give all your attention to one thing","It is hard to ___ on homework when the TV is on.",["名詞形","concentration"],["focus"]),
+  W("request","v","要請する，頼む","to ask for something politely or formally","Guests may ___ extra blankets at the front desk.",null,["ask"]),
+  W("criticize","v","批判する","to say what you think is wrong or bad about someone or something","It is easy to ___ others but hard to improve yourself.",["名詞形","criticism"]),
+  W("overcome","v","克服する","to succeed in dealing with a problem or difficulty","She worked hard to ___ her fear of speaking in public.",null,["conquer"]),
+  W("obtain","v","手に入れる，得る","to get something, often by effort or by asking","You must ___ a permit before you build a house here.",null,["get","acquire"]),
+  W("inform","v","知らせる","to tell someone about a fact or a situation","Please ___ me as soon as the results come out.",["名詞形","information"],["notify","tell"]),
+  W("ensure","v","確実にする，保証する","to make certain that something will happen","Please ___ that all the windows are locked before you leave."),
+  W("announce","v","発表する，公表する","to tell people something publicly or officially","The school will ___ the winners of the contest tomorrow.",["名詞形","announcement"]),
+  W("grant","v","与える，認める","to give or allow something officially","The city will ___ permission to build a new bridge.",null,["give","allow"]),
+  W("form","v","形成する，作る","to make something, or to come into existence in a particular shape","Dark clouds began to ___ over the mountains.",["名詞形","formation"],["create","shape"]),
+  W("oppose","v","反対する","to disagree strongly with a plan or an idea and try to stop it","Many residents ___ the plan to build a new airport.",["名詞形","opposition"]),
+  W("differ","v","異なる","to be not the same as something else","Opinions ___ on how to solve the problem.",["形容詞形","different"]),
+  W("practice","v","練習する","to do something again and again in order to become better at it","You should ___ speaking English every day."),
+  W("emphasize","v","強調する","to show that something is especially important or true","The teacher wanted to ___ the value of a good night\u2019s sleep.",["名詞形","emphasis"],["stress"]),
+  W("employ","v","雇う","to pay someone to work for you","The factory plans to ___ fifty new workers this spring.",["名詞形","employment"],["hire"]),
+  W("credit","v","（功績を）〜のおかげとする","to say that someone is the reason for a good result","Many people ___ the coach for the team\u2019s success."),
+  W("transform","v","一変させる，変形させる","to change something completely so that it looks or works in a new way","Heavy rain can ___ a quiet stream into a dangerous river.",["名詞形","transformation"],["convert"]),
+  W("construct","v","建設する","to make something large by putting parts together","They plan to ___ a new bridge across the river.",["名詞形","construction"],["build"]),
+  W("arise","v","生じる","to begin to exist or to appear","Problems may ___ if we do not plan carefully.",null,["occur","emerge"]),
+  W("beat","v","打ち負かす，打つ","to win against someone in a game or fight","Our team hopes to ___ the champions in the final.",null,["defeat"]),
+  W("regret","v","後悔する，残念に思う","to feel sorry about something you did or did not do","You will ___ it if you give up now."),
+  W("alter","v","変える，変わる","to make something different in some way","The tailor will ___ the jacket to fit you.",["名詞形","alteration"],["change","modify"]),
+  W("absorb","v","吸収する","to take in a liquid, a gas or energy","Plants ___ water through their roots.",["名詞形","absorption"]),
+  W("disappoint","v","がっかりさせる","to make someone feel unhappy because something was not as good as expected","I did not want to ___ my parents.",["名詞形","disappointment"]),
+  W("cure","v","治す","to make a sick person healthy again","Doctors hope to ___ the disease someday.",null,["heal"]),
+  W("transport","v","輸送する","to carry people or goods from one place to another","Large trucks ___ vegetables to the city every morning.",["名詞形","transportation"],["carry"]),
+  W("rush","v","急ぐ，急行する","to move or act very quickly","Please do not ___ out of the room when the bell rings.",null,["hurry"]),
+  W("hang","v","掛ける，ぶら下がる","to fix something at the top so that the lower part is free","Please ___ your coat on the hook by the door.",["過去形","hung",["hanged"]]),
+  W("blame","v","責める，非難する","to say that someone is responsible for something bad","Don\u2019t ___ me for the mistake."),
+  W("ban","v","禁止する","to say officially that something is not allowed","The school decided to ___ phones in the classroom.",null,["forbid","prohibit"]),
+  W("fascinate","v","魅了する","to interest someone so much that they cannot stop thinking about it","Stories about space always ___ young children.",["名詞形","fascination"],["charm"]),
+  W("recover","v","回復する","to become well or normal again after an illness or trouble","It took him two weeks to ___ from the flu.",["名詞形","recovery"]),
+  W("celebrate","v","祝う","to do something special to show that a day or an event is happy","We ___ my grandmother\u2019s birthday every year.",["名詞形","celebration"]),
+  W("manufacture","v","製造する","to make goods in large numbers, usually in a factory","Several companies in this town ___ parts for cars.",["名詞形","manufacturer",["manufacturing"]],["produce","make"]),
+  W("interact","v","交流する，相互に作用する","to communicate or work together with other people or things","Children learn a lot when they ___ with others.",["名詞形","interaction"]),
+  W("arrange","v","手配する，整える","to plan something in advance so that it can happen","Can you ___ a taxi for us?",["名詞形","arrangement"],["organize"]),
+  W("adjust","v","調整する，順応する","to change something a little so that it works or fits better","You can ___ the height of this chair.",["名詞形","adjustment"]),
+  W("confirm","v","確認する，裏付ける","to say or show that something is true or certain","Please ___ your reservation by e-mail.",["名詞形","confirmation"]),
+  W("insight","n","洞察，見識","a clear and deep understanding of something","The book gave me a new ___ into how the brain works."),
+  W("innovation","n","革新，新しい考え","a new idea or method","Technological ___ has changed the way we live.",["動詞形","innovate"]),
+  W("budget","n","予算","the amount of money that you plan to spend","We have a small ___ for the school trip."),
+  W("fee","n","料金，手数料","an amount of money that you pay for a service or to enter a place","The ___ for the course includes all books.",null,["charge"]),
+  W("expense","n","費用，出費","the money that you spend on something","Repairing the old house was a great ___ for the family.",["形容詞形","expensive"],["cost"]),
+  W("debt","n","借金","money that you owe to someone","He worked two jobs to pay off his ___."),
+  W("loan","n","貸付金，ローン","an amount of money that a bank lends you and that you must pay back","She took out a large ___ to buy a house."),
+  W("duty","n","義務，職務","something that you must do because it is your job or the right thing to do","It is every citizen\u2019s ___ to obey the law.",null,["obligation","responsibility"]),
+  W("alarm","n","不安，警報","a sudden feeling of fear, or a device that warns of danger","The fire ___ rang in the middle of the night."),
+  W("emergency","n","緊急事態","a sudden and serious situation that needs action at once","Use this door only in case of ___."),
+  W("majority","n","大多数","most of the people or things in a group","The ___ of students walk to school."),
+  W("explanation","n","説明","the reasons or details that you give to make something clear","She gave a clear ___ of the rules.",["動詞形","explain"]),
+  W("fellow","n","仲間，同僚","a person who is in the same group or situation as you","Every ___ on the team received a medal.",null,["colleague","companion"]),
+  W("candidate","n","候補者","a person who is trying to be chosen for a job or to win an election","Each ___ must answer three questions in the interview."),
+  W("corporation","n","大企業，法人","a very large business organization","The ___ has thousands of workers around the world.",null,["company","firm"]),
+  W("stereotype","n","固定観念，先入観","a fixed idea about what a group of people is like","There is a common ___ that all cats dislike water."),
+  W("route","n","道筋，経路","the way you take to get from one place to another","Which ___ is the fastest to the station?",null,["path","way"]),
+  W("disorder","n","障害，混乱","an illness that prevents part of the body or mind from working normally","He suffers from a sleep ___."),
+  W("depression","n","憂うつ，不況","a state of deep sadness, or a long period of weak economic activity","The country suffered a long ___ in the 1930s.",["動詞形","depress"]),
+  W("treaty","n","条約","a formal written agreement between countries","The two countries signed a peace ___ last year."),
+  W("force","n","力，勢力","physical strength or power","The ___ of the wind knocked down many trees.",null,["power","strength"]),
+  W("barrier","n","障壁，壁","something that stops people or things from moving or making progress","Fear is often the biggest ___ to success.",null,["obstacle","wall"]),
+  W("disadvantage","n","不利な点，不利益","something that makes a situation harder or less favorable for you","Being short is a big ___ in basketball.",null,["drawback"]),
+  W("mood","n","気分，機嫌","the way you feel at a particular time","She was in a good ___ after the concert."),
+  W("motion","n","動き，運動","the act or process of moving","The ___ of the waves made me sleepy.",null,["movement"]),
+  W("routine","n","日課，決まりきった手順","the usual way of doing things every day","Jogging before breakfast is part of my daily ___."),
+  W("discipline","n","規律，しつけ","training that teaches people to obey rules and control their behavior","The school is famous for its strict ___."),
+  W("myth","n","神話，作り話","an old story about gods and heroes, or a widely held belief that is not true","It is a popular ___ that we only use ten percent of our brains."),
+  W("hypothesis","n","仮説","an idea that is suggested to explain something but has not yet been proved","Scientists tested the ___ with a new experiment.",["複数形","hypotheses"],["theory"]),
+  W("physician","n","医師","a person who is trained to treat sick people","The ___ examined the patient carefully.",null,["doctor"]),
+  W("client","n","顧客，依頼人","a person who pays a lawyer or other professional for advice or service","The lawyer met her ___ on Monday morning.",null,["customer"]),
+  W("colony","n","植民地","a country or area controlled by another country","India was once a British ___.",["形容詞形","colonial"]),
+  W("statistics","n","統計","numbers and facts collected and used to show information about something","According to government ___, the population is falling."),
+  W("grain","n","穀物，穀粒","the small hard seeds of plants such as rice and wheat","Rice is the main ___ eaten in many Asian countries."),
+  W("ingredient","n","材料，成分","one of the foods that are mixed together to make a dish","Fresh fish is the key ___ in this dish."),
+  W("treasure","n","宝物，財宝","a collection of gold, jewels or other valuable things","The pirates buried their ___ on a small island."),
+  W("contract","n","契約","a written legal agreement","Please read the ___ carefully before you sign it.",null,["agreement"]),
+  W("welfare","n","福祉，幸福","the health and happiness of people, or help given to people in need","The government spends a lot of money on social ___."),
+  W("prime","adj","主要な，最高の","most important, or of the best quality","Bad weather was the ___ reason for the delay.",null,["main","chief"]),
+  W("curious","adj","好奇心の強い","eager to learn or know about something","Babies are ___ about everything around them.",["名詞形","curiosity"]),
+  W("dramatic","adj","劇的な","sudden, surprising or very impressive","The city has seen ___ changes in recent years.",["名詞形（劇）","drama"]),
+  W("distinct","adj","はっきり異なる","clearly separate from something else, or easy to notice","The two brothers have ___ personalities.",["名詞形","distinction"]),
+  W("anxious","adj","心配して，切望して","feeling afraid that something bad may happen","She felt ___ before the big exam.",["名詞形","anxiety"],["worried","nervous"]),
+  W("vital","adj","不可欠な","absolutely necessary for something to succeed or to stay alive","Clean water is ___ for all living things.",["名詞形","vitality"],["essential"]),
+  W("conventional","adj","従来の，慣習的な","following the usual way of doing things","She prefers ___ medicine to herbal treatments.",["名詞形","convention"],["traditional"]),
+  W("abstract","adj","抽象的な","existing as an idea, not as something you can touch","Love and freedom are ___ ideas."),
+  W("minor","adj","小さい，重要でない","small or less serious than others","It was only ___ damage, so the repairs were cheap.",null,["small"]),
+  W("extraordinary","adj","並はずれた","very unusual or much greater than normal","The young pianist has ___ talent.",null,["remarkable"]),
+  W("stable","adj","安定した","firm and not likely to change or fall","The economy is now ___ after years of trouble.",["名詞形","stability"],["steady"]),
+  W("flexible","adj","柔軟な，融通のきく","able to change easily to fit new conditions","Our company offers ___ working hours.",["名詞形","flexibility"]),
+  W("brief","adj","簡潔な，短時間の","lasting only a short time, or using few words","Please keep your speech ___.",["副詞形","briefly"],["short"]),
+  W("aggressive","adj","攻撃的な","ready to attack or argue with others","Some dogs become ___ when they are afraid.",["名詞形","aggression"]),
+  W("visible","adj","目に見える","able to be seen","Stars are not ___ in the city because of the bright lights.",["反意語","invisible"]),
+  W("unexpected","adj","予期しない，思いがけない","surprising because you did not think it would happen","We received ___ news this morning."),
+  W("ethnic","adj","民族の","relating to a group of people who share the same culture and origin","Many ___ groups live together in this region.",["名詞形","ethnicity"]),
+  W("alien","adj","異質の，外国の","strange and very different from what you know","The customs seemed ___ to the new students.",null,["foreign","strange"]),
+  W("initial","adj","最初の，初期の","happening at the beginning","My ___ reaction was surprise.",["副詞形","initially"],["first"]),
+  W("exact","adj","（数量・時間が）ちょうどの，正確な","completely correct in every detail","Can you tell me the ___ time?",["副詞形","exactly"],["accurate"]),
+  W("precise","adj","精密な，明確な","very clear and detailed","The recipe needs ___ measurements.",["副詞形","precisely"],["accurate"]),
+  W("latter","adj","後者の，後半の","nearer to the end, or the second of two things just mentioned","The ___ half of the movie was boring.")
+];
+var CONF = [
+  ["interpret","translate"],["criticize","blame","oppose"],["ensure","confirm"],["arrange","adjust"],["inform","announce"],
+  ["alter","transform"],["beat","overcome"],["construct","manufacture"],["absorb","recover"],["hang","rush"],
+  ["debt","loan"],["fee","expense","budget"],["barrier","disadvantage"],["treaty","contract"],["disorder","depression"],
+  ["hypothesis","myth"],["client","candidate","physician"],["mood","alarm"],["statistics","grain"],
+  ["exact","precise"],["minor","brief"],["vital","prime"],["curious","anxious"],["stable","flexible"],["ethnic","alien"],["initial","latter"],["distinct","extraordinary"]
+];
+var SECTIONS = {
+  1: "① 空所に入る語を選ぶ（4択）",
+  2: "② 空所に単語を書き入れる",
+  3: "③ 日本語の意味から英単語を書く",
+  4: "④ 英語の説明に合う語を選ぶ",
+  5: "⑤ 指示された形を書く"
+};
+var POS_JA = { v: "動詞", n: "名詞", adj: "形容詞", adv: "副詞", conj: "接続詞", prep: "前置詞" };
+var STORE_KEY = "target1900-s6-v1";
+var LIMIT = 20; /* seconds per question */
+
+/* ---------- helpers ---------- */
+function $(s) { return document.querySelector(s); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function norm(s) { return String(s).trim().toLowerCase().replace(/[\u2019']/g, "'").replace(/\s+/g, " "); }
+function conflicts(a, b) { return CONF.some(function (g) { return g.indexOf(a) > -1 && g.indexOf(b) > -1; }); }
+function byWord(w) { return WORDS.filter(function (x) { return x.w === w; })[0]; }
+function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
+function save(o) { try { localStorage.setItem(STORE_KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } }
+function blankHTML(s, hint) { return esc(s).replace("___", '<span class="blank">' + (hint ? "<i>" + esc(hint) + "</i>" : "&nbsp;") + "</span>"); }
+function fullSentence(w) {
+  var s = esc(w.s);
+  var shown = w.s.indexOf("___") === 0 ? w.w.charAt(0).toUpperCase() + w.w.slice(1) : w.w;
+  return s.replace("___", "<mark>" + esc(shown) + "</mark>");
+}
+
+/* ---------- session building ---------- */
+function assignBanks(qs) {
+  var chunks = [];
+  for (var i = 0; i < qs.length; i += 5) { chunks.push(qs.slice(i, i + 5)); }
+  chunks.forEach(function (chunk, ci) {
+    var answers = chunk.map(function (q) { return q.w.w; });
+    var dummies = shuffle(WORDS.filter(function (x) { return answers.indexOf(x.w) < 0; })).slice(0, 3).map(function (x) { return x.w; });
+    var bank = shuffle(answers.concat(dummies));
+    chunk.forEach(function (q) { q.chunk = ci; q.bank = bank; });
+  });
+}
+function posPlan(n) {
+  var best = null;
+  for (var t = 0; t < 300; t++) {
+    var p = []; for (var i = 0; i < n; i++) { p.push(i % 4); }
+    p = shuffle(p);
+    var ok = true; for (var k = 1; k < n; k++) { if (p[k] === p[k - 1]) { ok = false; break; } }
+    best = p; if (ok) { break; }
+  }
+  return best;
+}
+function makeOptions(w, pos) {
+  var cands = shuffle(WORDS.filter(function (x) { return x.p === w.p && x.w !== w.w && !x.no1 && !conflicts(w.w, x.w); }));
+  var o = shuffle(cands.slice(0, 3).map(function (x) { return x.w; }));
+  if (pos == null || pos > o.length) { pos = Math.floor(Math.random() * (o.length + 1)); }
+  o.splice(pos, 0, w.w);
+  return o;
+}
+function buildSession() {
+  var pool = shuffle(WORDS), used = {};
+  function take(n, f) {
+    var out = [];
+    for (var i = 0; i < pool.length && out.length < n; i++) {
+      var w = pool[i];
+      if (used[w.w] || (f && !f(w))) { continue; }
+      used[w.w] = 1; out.push(w);
+    }
+    return out;
+  }
+  var t5 = take(10, function (w) { return w.d; });
+  var t1 = take(10, function (w) { return !w.no1; });
+  var t2 = take(10), t3 = take(10), t4 = take(10);
+  var qs = [];
+  var pp1 = posPlan(t1.length);
+  t1.forEach(function (w, i) { qs.push({ type: 1, w: w, options: makeOptions(w, pp1[i]) }); });
+  t2.forEach(function (w) { qs.push({ type: 2, w: w }); });
+  t3.forEach(function (w) { qs.push({ type: 3, w: w }); });
+  var q4 = t4.map(function (w) { return { type: 4, w: w }; });
+  assignBanks(q4);
+  qs = qs.concat(q4);
+  t5.forEach(function (w) { qs.push({ type: 5, w: w, ans: w.d[1], alts: w.d[2] || [], label: w.d[0] }); });
+  return qs;
+}
+function rebuildForRetry(missed) {
+  var nOne = missed.filter(function (q) { return q.type === 1; }).length, pp = posPlan(nOne), pi = 0;
+  var out = missed.map(function (q) {
+    var c = {}; for (var k in q) { c[k] = q[k]; }
+    if (c.type === 1) { c.options = makeOptions(c.w, pp[pi++]); }
+    return c;
+  });
+  var q4 = out.filter(function (q) { return q.type === 4; });
+  assignBanks(q4);
+  return out;
+}
+
+/* ---------- state ---------- */
+var S = null;
+var timerId = null;
+
+function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+function startTimer() {
+  stopTimer();
+  if (!S.limit) { return; }
+  var t0 = Date.now(), total = S.limit * 1000;
+  var bar = $("#timer i"), wrap = $("#timer");
+  timerId = setInterval(function () {
+    var left = Math.max(0, total - (Date.now() - t0));
+    if (bar) { bar.style.width = (left / total * 100) + "%"; }
+    if (wrap) { wrap.classList.toggle("low", left < total * 0.25); }
+    if (left <= 0) { stopTimer(); settle(false, null, true); }
+  }, 100);
+}
+
+function begin(qs) {
+  S = { qs: qs, i: 0, score: 0, results: [], streak: 0, best: 0, revealed: false, limit: LIMIT, t0: Date.now() };
+  S.keepLimit = LIMIT;
+  renderQuiz();
+}
+
+/* ---------- screens ---------- */
+function renderStart() {
+  stopTimer();
+  var rec = load(), recHTML = "";
+  if (rec.last) { recHTML += "<span>前回 <b>" + rec.last.score + " / " + rec.last.total + "</b>（" + rec.last.pct + "%）</span>"; }
+  if (rec.best) { recHTML += "<span>ベスト <b>" + rec.best.pct + "%</b></span>"; }
+  if (rec.runs) { recHTML += "<span>挑戦 <b>" + rec.runs + "</b> 回</span>"; }
+  $("#stage").innerHTML =
+    '<h1>Section 6 <em>フラッシュカード</em></h1>' +
+    '<p class="lead">' + WORDS.length + '語の中から、毎回ランダムに50問を出します。同じ語でも、出る形式が変わります。</p>' +
+    '<ul class="formats">' +
+      '<li><span class="no">①</span><span>空所に入る語を選ぶ<small>　4択・10問</small></span></li>' +
+      '<li><span class="no">②</span><span>頭文字を手がかりに書き入れる<small>　10問</small></span></li>' +
+      '<li><span class="no">③</span><span>日本語から英単語を書く<small>　動詞は原形・10問</small></span></li>' +
+      '<li><span class="no">④</span><span>英語の説明から語群で選ぶ<small>　ダミー入り・10問</small></span></li>' +
+      '<li><span class="no">⑤</span><span>名詞形・反意語などを書く<small>　10問</small></span></li>' +
+    '</ul>' +
+    '<p class="note">1問20秒です。答えを選ぶか入力すると、すぐ次の問題に進みます。正誤は50問が終わってから、まとめて表示します。</p>' +
+    '<div class="row"><button class="btn" id="go" type="button">スタート（50問）</button></div>' +
+    (recHTML ? '<div class="records">' + recHTML + '</div>' : "");
+  $("#go").addEventListener("click", function () { S = S || {}; S.keepLimit = undefined; begin(buildSession()); });
+}
+
+function sectionLabel(q) { return SECTIONS[q.type]; }
+
+function renderQuiz() {
+  var q = S.qs[S.i], w = q.w, html = "";
+  S.revealed = false;
+  html += '<div class="hud"><span class="sec">' + sectionLabel(q) + '</span><span class="count">' + (S.i + 1) + ' / ' + S.qs.length + '</span>' +
+          '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + S.qs.length + '" aria-valuenow="' + S.i + '"><i style="width:' + (S.i / S.qs.length * 100) + '%"></i></div></div>';
+  html += S.limit ? '<div class="timer" id="timer"><i></i></div>' : "";
+  html += S.i > 0 ? '<button type="button" class="back" id="back">← 前の問題に戻る</button>' : "";
+  html += '<div class="card flip" id="card">';
+  if (q.type === 1) {
+    html += '<div class="q-sentence">' + blankHTML(w.s) + '</div><div class="opts">' +
+      q.options.map(function (o, i) { return '<button type="button" class="opt" data-opt="' + esc(o) + '"><kbd>' + (i + 1) + '</kbd>' + esc(o) + '</button>'; }).join("") + '</div>';
+  } else if (q.type === 2) {
+    html += '<span class="tag">' + esc(POS_JA[w.p]) + '</span><div class="q-big">' + esc(w.ja) + '</div>' +
+      '<div class="q-sentence">' + blankHTML(w.s, w.w.charAt(0)) + '</div>' +
+      '<p class="note">頭文字は「' + esc(w.w.charAt(0)) + '」。全体の綴りを入力してください。</p>' + inputForm("単語を入力");
+  } else if (q.type === 3) {
+    html += '<span class="tag">' + esc(POS_JA[w.p]) + '</span><div class="q-big">' + esc(w.ja) + '</div>' +
+      '<p class="note">' + (w.p === "v" ? "動詞は原形で答えてください。" : "英単語を書いてください。") + '</p>' + inputForm("英単語を入力");
+  } else if (q.type === 4) {
+    html += '<div class="q-def">' + esc(w.def) + '</div><p class="note">語群にはダミーが3語入っています。</p><div class="bank">' +
+      q.bank.map(function (b) { return '<button type="button" class="chip" data-chip="' + esc(b) + '">' + esc(b) + '</button>'; }).join("") + '</div>';
+  } else {
+    html += '<span class="tag">' + esc(q.label) + 'を書く</span><div class="q-word">' + esc(w.w) + '</div>' +
+      '<p class="note">' + esc(w.ja) + '</p>' + inputForm("答えを入力");
+  }
+  if (q.type !== 1 && q.type !== 4) { html += '<button type="button" class="skip" id="skip">わからない</button>'; }
+  else { html += '<button type="button" class="skip" id="skip">わからない</button>'; }
+  html += '</div>';
+  $("#stage").innerHTML = html;
+
+  var prev = S.results[S.i];
+  if (prev) {
+    var choice = prev.ok ? (q.type === 5 ? q.ans : w.w) : prev.given;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-opt],[data-chip]"), function (el) {
+      if ((el.dataset.opt || el.dataset.chip) === choice) { el.classList.add("picked"); }
+    });
+    var inp = $("#answer");
+    if (inp && choice) { inp.value = choice; }
+    var kb = document.createElement("button");
+    kb.type = "button"; kb.className = "skip"; kb.id = "keep"; kb.textContent = "答えを変えずに次へ";
+    $("#card").appendChild(kb);
+  }
+  var input = $("#answer");
+  if (input) { input.focus(); }
+  startTimer();
+}
+function inputForm(ph) {
+  return '<form class="answer-form" id="form" autocomplete="off"><input type="text" id="answer" placeholder="' + ph + '" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="答え"><button class="btn" type="submit">答える</button></form>';
+}
+
+function settle(ok, given, timeout) {
+  if (S.revealed) { return; }
+  stopTimer();
+  var q = S.qs[S.i];
+  if (timeout && S.results[S.i]) { S.revealed = true; S.tm = setTimeout(next, 0); return; }
+  S.revealed = true;
+  S.results[S.i] = { q: q, ok: ok, given: given, timeout: !!timeout };
+  var wait = (q.type === 1 || q.type === 4) ? 220 : 0;
+  S.tm = setTimeout(next, wait);
+}
+
+var ICON_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-7"/></svg>';
+var ICON_NG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>';
+
+function renderReveal() {
+  var r = S.results[S.results.length - 1], q = r.q, w = q.w, html = "";
+  html += '<div class="hud"><span class="sec">' + sectionLabel(q) + '</span><span class="count">' + (S.i + 1) + ' / ' + S.qs.length + '</span>' +
+          '<div class="bar"><i style="width:' + ((S.i + 1) / S.qs.length * 100) + '%"></i></div></div>';
+  html += S.limit ? '<div class="timer"><i style="width:0"></i></div>' : "";
+  html += '<p class="streak">' + (S.streak >= 3 ? '<b>' + S.streak + '問連続</b>で正解中' : "&nbsp;") + '</p>';
+  html += '<div class="card flip">';
+  html += '<p class="verdict ' + (r.ok ? "ok" : "ng") + '">' + (r.ok ? ICON_OK + "正解" : ICON_NG + (r.timeout ? "時間切れ" : "不正解")) + '</p>';
+  if (!r.ok && r.given) { html += '<p class="given">あなたの答え：<s class="en">' + esc(r.given) + '</s></p>'; }
+  if (q.type === 5) {
+    html += '<p class="reveal-word">' + esc(w.w) + ' → ' + esc(q.ans) + '</p>' +
+            '<p class="reveal-ja">' + esc(q.label) + '　／　' + esc(w.ja) + '</p>';
+  } else {
+    html += '<p class="reveal-word">' + esc(w.w) + '</p><p class="reveal-ja">' + esc(POS_JA[w.p]) + '　' + esc(w.ja) + '</p>';
+  }
+  html += '<p class="reveal-def">' + esc(w.def) + '</p>';
+  html += '<p class="reveal-ex">' + fullSentence(w) + '</p>';
+  var last = S.i + 1 >= S.qs.length;
+  html += '<button type="button" class="btn" id="next">' + (last ? "結果を見る" : "次へ") + '</button>';
+  html += '</div>';
+  $("#stage").innerHTML = html;
+  $("#next").focus();
+}
+
+function next() {
+  if (S.i + 1 >= S.qs.length) { renderConfirm(); } else { S.i += 1; renderQuiz(); }
+}
+
+function goBack() {
+  clearTimeout(S.tm); stopTimer();
+  S.i = Math.max(0, S.i - 1);
+  renderQuiz();
+}
+function renderConfirm() {
+  stopTimer();
+  var unanswered = S.results.filter(function (r) { return r && !r.ok && !r.given; }).length;
+  $("#stage").innerHTML =
+    '<h1>50問、お疲れさまでした</h1>' +
+    '<p class="lead">' + S.qs.length + '問すべてに進みました。' + (unanswered ? '未回答・時間切れが ' + unanswered + '問あります。' : '') + '採点すると、もう答えは変えられません。</p>' +
+    '<div class="bar" style="margin-bottom:22px"><i style="width:100%"></i></div>' +
+    '<div class="row"><button class="btn" id="grade" type="button">採点する</button>' +
+    '<button class="btn ghost" id="backlast" type="button">最後の問題に戻る</button></div>';
+}
+function comment(pct, weakest) {
+  var head, body;
+  if (pct === 100) { head = "満点です。見事です。"; body = "今回の問題はすべて正解でした。もう一度スタートすると、別の語と別の形式で挑戦できます。"; }
+  else if (pct >= 90) { head = "素晴らしい仕上がりです。"; body = "9割を超えました。ここまで身についていれば、Section 6 は完成に近いです。間違えた語だけ、もう一度確認しましょう。"; }
+  else if (pct >= 80) { head = "とても良い調子です。"; body = "8割以上取れています。基礎が固まってきました。間違えた語を復習すれば、次は9割が見えてきます。"; }
+  else if (pct >= 70) { head = "着実に力がついています。"; body = "7割を超えました。この時期に伸びる人は、間違えた語を放置しません。下の一覧をやり直してみましょう。"; }
+  else if (pct >= 50) { head = "ここからが伸びどころです。"; body = "半分以上は定着しています。間違えた語は、意味と例文をセットで声に出して覚えると定着が早くなります。"; }
+  else { head = "挑戦したことが、最初の一歩です。"; body = "最初は誰でも、ここからです。間違えた問題だけをやり直すと、短い時間で一気に伸びます。何度でも挑戦しましょう。"; }
+  if (weakest && pct < 100) { body += " 今回は" + weakest + "を重点的に見直すと、さらに伸びます。"; }
+  return '<div class="comment"><b>' + head + '</b>' + esc(body) + '</div>';
+}
+
+function renderResult() {
+  stopTimer();
+  S.score = 0; S.streak = 0; S.best = 0;
+  S.results.forEach(function (r) { if (r.ok) { S.score += 1; S.streak += 1; S.best = Math.max(S.best, S.streak); } else { S.streak = 0; } });
+  var total = S.qs.length, score = S.score, pct = Math.round(score / total * 100);
+  var secs = Math.round((Date.now() - S.t0) / 1000);
+  var per = {};
+  S.results.forEach(function (r) {
+    var t = r.q.type; per[t] = per[t] || { n: 0, ok: 0 };
+    per[t].n += 1; if (r.ok) { per[t].ok += 1; }
+  });
+  var weakest = null, weakPct = 101;
+  Object.keys(per).forEach(function (t) {
+    var p = per[t].ok / per[t].n;
+    if (p < weakPct && per[t].n >= 3) { weakPct = p; weakest = SECTIONS[t].split(" ")[0] + SECTIONS[t].slice(2); }
+  });
+  if (weakPct >= 1) { weakest = null; }
+  var rec = load();
+  if (total === 50) {
+    rec.runs = (rec.runs || 0) + 1;
+    rec.last = { score: score, total: total, pct: pct };
+    if (!rec.best || pct > rec.best.pct) { rec.best = { score: score, total: total, pct: pct }; }
+    save(rec);
+  }
+  var C = 2 * Math.PI * 62, dash = (pct / 100) * C;
+  var missed = S.results.filter(function (r) { return !r.ok; });
+  var html = '<h1>お疲れさまでした</h1>' +
+    '<div class="score-wrap"><div class="ring"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="62" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/>' +
+    '<circle cx="75" cy="75" r="62" fill="none" stroke="url(#g)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(1) + ' ' + C.toFixed(1) + '"/>' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f52ba"/><stop offset="1" stop-color="#7aa5ff"/></linearGradient></defs></svg>' +
+    '<div class="pct"><b>' + pct + '%</b><small>正答率</small></div></div>' +
+    '<div class="score-text"><div class="big">' + score + ' <small>/ ' + total + '</small></div><p>所要時間 ' + Math.floor(secs / 60) + '分' + (secs % 60) + '秒　最長連続正解 ' + S.best + '問</p></div></div>' +
+    comment(pct, weakest) +
+    '<h2>形式別の結果</h2><div class="types">' +
+    [1, 2, 3, 4, 5].filter(function (t) { return per[t]; }).map(function (t) {
+      var p = per[t], pp = Math.round(p.ok / p.n * 100);
+      return '<div class="trow"><span>' + SECTIONS[t].split(" ")[0] + ' ' + shortName(t) + '</span><div class="tb"><i style="width:' + pp + '%"></i></div><span>' + p.ok + '/' + p.n + '</span></div>';
+    }).join("") + '</div>';
+  if (missed.length) {
+    html += '<h2>間違えた語（' + missed.length + '語）</h2><ul class="missed">' +
+      missed.map(function (r) {
+        var shown = r.q.type === 5 ? r.q.w.w + " → " + r.q.ans : r.q.w.w;
+        return '<li><span class="w">' + esc(shown) + '</span><span class="j">' + esc(r.q.w.ja) + '</span></li>';
+      }).join("") + '</ul>';
+  }
+  html += '<details class="review"><summary>全' + total + '問の振り返り（正誤・あなたの答え・例文）</summary>' +
+    S.results.map(function (r, n) {
+      var q = r.q, w = q.w;
+      return '<div class="rv ' + (r.ok ? "ok" : "ng") + '"><span class="mk">' + (r.ok ? "○" : "×") + '</span><div>' +
+        '<div><span class="qn">' + (n + 1) + '.</span> <b class="en">' + esc(w.w) + (q.type === 5 ? " → " + esc(q.ans) : "") + '</b>　<span class="j">' + esc(w.ja) + '</span></div>' +
+        (r.ok ? "" : '<div class="your">あなたの答え：' + (r.given ? '<s class="en">' + esc(r.given) + '</s>' : (r.timeout ? "時間切れ" : "無回答")) + '</div>') +
+        '<div class="ex en">' + fullSentence(w) + '</div></div></div>';
+    }).join("") + '</details>';
+  html += '<div class="row">' +
+    (missed.length ? '<button class="btn" id="retry" type="button">間違えた問題だけやり直す</button>' : "") +
+    '<button class="btn' + (missed.length ? " ghost" : "") + '" id="again" type="button">新しい50問に挑戦</button>' +
+    '<button class="btn ghost" id="home" type="button">最初に戻る</button></div>';
+  $("#stage").innerHTML = html;
+  S.finishedMissed = missed.map(function (r) { return r.q; });
+  window.scrollTo(0, 0);
+}
+function shortName(t) { return { 1: "4択", 2: "書き入れ", 3: "日→英", 4: "英英定義", 5: "派生語" }[t]; }
+
+/* ---------- events ---------- */
+document.addEventListener("click", function (e) {
+  var t = e.target.closest("button");
+  if (!t || !S) { return; }
+  if (t.id === "back") { goBack(); return; }
+  if (t.id === "keep") { clearTimeout(S.tm); stopTimer(); next(); return; }
+  if (t.id === "grade") { renderResult(); return; }
+  if (t.id === "backlast") { S.i = S.qs.length - 1; renderQuiz(); return; }
+  if (t.id === "next") { next(); return; }
+  if (t.id === "skip") { settle(false, null, false); return; }
+  if (t.id === "again") { var lim = S.keepLimit; S = { keepLimit: lim }; begin(buildSession()); return; }
+  if (t.id === "home") { var l2 = S.keepLimit; S = { keepLimit: l2 }; renderStart(); return; }
+  if (t.id === "retry") {
+    var qs = rebuildForRetry(S.finishedMissed), l3 = S.keepLimit;
+    S = { keepLimit: l3 }; begin(qs); return;
+  }
+  if (S.revealed || !S.qs) { return; }
+  var q = S.qs[S.i];
+  if (t.dataset.opt !== undefined) { t.classList.add("picked"); var ok = t.dataset.opt === q.w.w; settle(ok, ok ? null : t.dataset.opt, false); }
+  else if (t.dataset.chip !== undefined) { t.classList.add("picked"); var ok4 = t.dataset.chip === q.w.w; settle(ok4, ok4 ? null : t.dataset.chip, false); }
+});
+document.addEventListener("submit", function (e) {
+  if (e.target.id !== "form") { return; }
+  e.preventDefault();
+  if (!S || S.revealed) { return; }
+  var q = S.qs[S.i], given = $("#answer").value;
+  if (!norm(given)) { return; }
+  var g = norm(given), ok = false;
+  if (q.type === 2) { ok = g === q.w.w; }
+  else if (q.type === 3) { ok = [q.w.w].concat(q.w.alt || []).indexOf(g) > -1; }
+  else if (q.type === 5) { ok = [q.ans].concat(q.alts || []).indexOf(g) > -1; }
+  settle(ok, ok ? null : given.trim(), false);
+});
+document.addEventListener("keydown", function (e) {
+  if (!S || !S.qs) { return; }
+  if (!S.revealed && S.qs[S.i] && S.qs[S.i].type === 1 && /^[1-4]$/.test(e.key)) {
+    var q = S.qs[S.i], pick = q.options[parseInt(e.key, 10) - 1];
+    if (pick) { var ok = pick === q.w.w; settle(ok, ok ? null : pick, false); }
+  }
+});
+
+renderStart();
+</script>
+
+</body></html>
